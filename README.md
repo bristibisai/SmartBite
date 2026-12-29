@@ -94,3 +94,5 @@ SmartBite/
 - No CSRF protection or login rate limiting
 - Expired batches are reported but not automatically removed from stock
 
+## Author
+**Bristi Bisai** — B.Tech CSE, JIIT
