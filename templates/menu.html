@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<h1>Today's menu</h1>
+<form method="post" action="/place_order" class="row g-4">
+<div class="col-lg-8">
+{% set fest = food|selectattr('active_festival')|list %}
+{% for title, list in [('Festival specials', fest), ('Everyday food', food|rejectattr('active_festival')|list)] if list %}
+<h2>{{ title }}</h2><div class="food">
+{% for m in list %}<label class="dish {{ 'fest' if m.active_festival }}">
+<span><b>{{ m.item_name }}</b><small>{{ m.active_festival or m.category }}, {{ m.stock }} left</small></span>
+<strong>₹{{ m.price }}</strong>
+<input type="number" class="form-control qty" name="qty_{{ m.item_id }}" data-price="{{ m.price }}" min="0" max="{{ [m.stock,20]|min }}" value="0" aria-label="Quantity of {{ m.item_name }}" {{ 'disabled' if not m.stock }}>
+</label>{% endfor %}</div>
+{% endfor %}</div>
+<div class="col-lg-4"><div class="panel sticky-lg-top">
+<h2>Your order</h2>
+<input class="form-control mb-2" name="name" placeholder="Name" required>
+<input class="form-control mb-2" name="email" type="email" placeholder="College email" required>
+<input class="form-control mb-2" name="phone" type="tel" placeholder="Phone (optional)">
+<select class="form-select mb-3" name="mode" aria-label="Payment mode"><option>UPI</option><option>Cash</option><option>Card</option></select>
+<p class="total">Total <b id="total">₹0.00</b></p><small>Includes {{ (gst*100)|round|int }}% GST</small>
+<button class="btn btn-pink w-100 mt-3">Place order</button></div></div></form>
+<script>
+const qty=[...document.querySelectorAll('.qty')];
+function add(){const s=qty.reduce((t,i)=>t+i.value*i.dataset.price,0);document.getElementById('total').textContent='₹'+(s*(1+{{ gst }})).toFixed(2)}
+qty.forEach(i=>i.addEventListener('input',add));add();
+</script>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Kitchen and stock</h1>
+<div class="panel mb-4"><h2>Open orders</h2>
+{% for o in orders %}<form method="post" action="/status/{{ o.order_id }}" class="line"><b class="token">{{ o.token_number }}</b><span>{{ o.name }}: {{ o.food }}</span>
+{% if o.status=='PENDING' %}<button class="btn btn-sm btn-pink" name="status" value="READY">Mark ready</button>{% else %}<button class="btn btn-sm btn-success" name="status" value="DELIVERED">Mark delivered</button>{% endif %}</form>
+{% else %}<p>No open orders. New ones appear here when you refresh.</p>{% endfor %}</div>
+<div class="panel"><h2>Restock</h2>
+<form method="post" action="/restock" class="d-flex gap-2 flex-wrap mb-3"><select class="form-select w-auto" name="item_id">{% for m in stock %}<option value="{{ m.item_id }}">{{ m.item_name }}</option>{% endfor %}</select>
+<input class="form-control w-auto" type="number" name="qty" min="1" max="1000" placeholder="Quantity" required><button class="btn btn-pink">Restock</button></form>
+{% for m in stock %}<div class="line"><span>{{ m.item_name }}</span><span class="{{ 'low' if m.stock<15 }}">{{ m.stock }} left{{ ', low' if m.stock<15 }}</span></div>{% endfor %}</div>
+{% endblock %}

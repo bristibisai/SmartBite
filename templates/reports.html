@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Reports</h1><div class="row g-4">
+<div class="col-lg-6"><div class="panel"><h2>Most popular items</h2>
+{% for p in popular %}<div class="line"><span>{{ p.item_name }}</span><span>{{ p.sold }} sold</span></div>
+<div class="bar" style="width:{{ (p.sold / popular[0].sold * 100)|int }}%"></div>{% else %}<p>No sales yet.</p>{% endfor %}</div></div>
+<div class="col-lg-6"><div class="panel mb-4"><h2>Daily sales</h2>
+{% for d in daily %}<div class="line"><span>{{ d.day }} ({{ d.n }} orders)</span><b>₹{{ d.sales }}</b></div>{% else %}<p>No sales yet.</p>{% endfor %}</div>
+<div class="panel"><h2>Expired batches</h2>
+{% for e in expired %}<div class="line"><span>{{ e.item_name }}</span><span>{{ e.expiry_date }}</span></div>{% else %}<p>Nothing has expired.</p>{% endfor %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="text-center"><h1>Order placed</h1>
+<div class="ticket mx-auto my-4"><span>Your token</span><b>{{ token }}</b><span>Order ID {{ oid }}</span></div>
+<p>Food ₹{{ sub }}, GST ₹{{ tax }}<br><strong>Total ₹{{ total }}</strong> by {{ mode }}</p>
+<a class="btn btn-pink" href="/menu">Order more</a></div>{% endblock %}
