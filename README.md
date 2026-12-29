@@ -58,22 +58,6 @@ erDiagram
 | `calculate_bill` | Calculates the order subtotal |
 | `mark_expired_items` | Flags and logs expired batches |
 
-## Results
-8/8 end-to-end checks pass (`tests/test_app.py`, run on MariaDB, a MySQL-compatible server).
-
-| Check | Result |
-|---|---|
-| Public pages load | ✅ |
-| Admin pages redirect visitors to login | ✅ |
-| Wrong password rejected, correct one accepted | ✅ |
-| Order reduces stock | ✅ |
-| GST bill: 3 × ₹12 = ₹37.80 | ✅ |
-| Over-ordering refused and rolled back | ✅ |
-| 30 simultaneous orders for 10 items | ✅ 10 accepted, 20 refused, stock 0 |
-
-**Concurrency fix:** an earlier version of the stock trigger deadlocked in this test (26 of 30 requests failed).
-Checking and deducting stock in a single `UPDATE` inside a `BEFORE INSERT` trigger solved it.
-
 ## Getting started
 You need Python 3.10+ and MySQL Server 8.
 
@@ -110,5 +94,3 @@ SmartBite/
 - No CSRF protection or login rate limiting
 - Expired batches are reported but not automatically removed from stock
 
-## License
-[MIT](LICENSE)
